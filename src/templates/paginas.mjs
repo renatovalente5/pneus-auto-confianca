@@ -556,7 +556,7 @@ export function privacidade(ctx) {
 export function litigios(ctx) {
   const corpo = `${cabecalho({ titulo: 'Resolução alternativa de litígios', frase: 'Se não chegarmos a acordo sobre um serviço, estas são as entidades a que pode recorrer.' })}
 <div class="contentor texto">
-  ${ralHtml({ ambito: 'local', concelhos: [ctx.site.morada.concelho], textos: { supletivoLocal: 'para quem resida fora das áreas dos centros acima' } })
+  ${ralHtml({ ambito: 'local', concelhos: [ctx.site.morada.concelho] })
     .replace('(Tribunal Arbitral de Consumo) (', '— Tribunal Arbitral de Consumo (')}
   <p>Pode também apresentar uma reclamação no <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Livro de Reclamações Eletrónico</a>.</p>
 </div>`;

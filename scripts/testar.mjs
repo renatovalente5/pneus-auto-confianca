@@ -4,7 +4,7 @@
 // texto por resolver; e as regras do Renato: rodapé «© ano Marca» sem NIF, Livro de Reclamações no rodapé, nota do custo
 // da chamada junto de cada número, WhatsApp só como ligação (sem o número à vista), nada de passos nem frase de fecho na
 // página inicial.
-//   node scripts/testar.mjs [--base=/pneus-auto-confianca] [--producao]
+//   node scripts/testar.mjs [--base=/subpasta] [--producao]
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

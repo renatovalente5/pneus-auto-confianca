@@ -3,7 +3,7 @@
 export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// O contexto de uma construção. base: onde o site vive (/pneus-auto-confianca no GitHub Pages); raiz: onde vivem as
+// O contexto de uma construção. base: onde o site vive (vazia quando o site vive na raiz); raiz: onde vivem as
 // páginas desta proposta (a base, ou /propostas/b…). As imagens, letras e scripts são sempre os da base (partilhados).
 export function criarContexto({ base, raiz, url, manifesto, fotos, usados }) {
   const ctx = { base, raiz, url, manifesto, fotos, usados };

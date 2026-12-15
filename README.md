@@ -1,8 +1,8 @@
 # Pneus Auto-Confiança — site
 
 Site da Pneus Auto-Confiança, casa de pneus e oficina na Rua de Calvelos, 696, em Fafe (Gabriel Pereira Costa,
-Unipessoal, Lda.). Pneus novos e semi-novos, jantes (venda, reparação, cor) e oficina. Pré-visualização no GitHub Pages,
-com noindex: https://renatovalente5.github.io/pneus-auto-confianca/ — as três propostas de desenho, A «Asfalto» (escura),
+Unipessoal, Lda.). Pneus novos e semi-novos, jantes (venda, reparação, cor) e oficina. Pré-visualização num Worker da Cloudflare
+só de ficheiros (`pneus-auto-confianca-site`, desde 14 dez 2026; o endereço está na variável `SITE_URL` do repositório), com noindex: as três propostas de desenho, A «Asfalto» (escura),
 B «Garagem» (clara) e C «Rasto» (mosaico); a de `content/site.json → variante` fica na raiz e as outras em
 `/propostas/<letra>/`. A firma já tem o domínio pneusautoconfianca.pt (só com email, sem site).
 

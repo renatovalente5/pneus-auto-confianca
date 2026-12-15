@@ -3,7 +3,7 @@
 //
 //   node scripts/build.mjs                         pré-visualização local (base /, noindex)
 //   node scripts/build.mjs --propostas             as três propostas: a escolhida na raiz, as outras em /propostas/<letra>/
-//   node scripts/build.mjs --base=/pneus-auto-confianca --url=https://renatovalente5.github.io/pneus-auto-confianca --propostas
+//   node scripts/build.mjs --propostas --url=https://<endereço-do-site>   (o CI usa a variável SITE_URL; --base só se o site viver numa subpasta)
 //   node scripts/build.mjs --producao --url=https://pneusautoconfianca.pt   (indexável, com sitemap; quando houver domínio)
 //
 // Antes: python3 scripts/imagens.py (gera .cache/imagens e o manifesto) e, só se a oficina mudar de sítio,

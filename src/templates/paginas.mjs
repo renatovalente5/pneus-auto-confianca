@@ -534,7 +534,7 @@ export function contactos(ctx) {
 
 export function privacidade(ctx) {
   const { site } = ctx;
-  const config = { alojamento: 'github-pages', email: 'sapo', whatsapp: true, instagram: true, facebookPage: true, repositorioPublico: true };
+  const config = { alojamento: 'cloudflare', email: 'sapo', whatsapp: true, instagram: true, facebookPage: true, repositorioPublico: true };
   const corpo = `${cabecalho({ titulo: 'Política de privacidade', frase: 'Como tratamos os dados de quem nos contacta.' })}
 <div class="contentor texto">
   <h2>Quem é responsável</h2>

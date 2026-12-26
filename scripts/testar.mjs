@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(RAIZ, '_site');
@@ -58,6 +59,7 @@ for (const p of paginas) {
   prova(new RegExp(`© ${new Date().getFullYear()} ${site.marca}</p>`).test(rodape), `${rel}: rodapé sem «© ano ${site.marca}»`);
   prova(!rodape.includes(site.empresa.nif), `${rel}: o NIF está no rodapé`);
   prova(/livroreclamacoes\.pt/.test(rodape), `${rel}: rodapé sem o Livro de Reclamações`);
+  prova(!conferirAssinatura(html).length, `${rel}: ${conferirAssinatura(html).join('; ')}`);
   for (const m of html.matchAll(/<a href="tel:[^"]+"[^>]*>([^<]*\d{3} \d{3} \d{3}[^<]*)(<span class="nota-chamada">\(Chamada para a rede (móvel|fixa) nacional\)<\/span>)?/g)) prova(Boolean(m[2]), `${rel}: número sem a nota da chamada (${m[1].trim()})`);
   for (const m of html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) prova(!/\d{3}\s?\d{3}\s?\d{3}/.test(plano(m[1])), `${rel}: o WhatsApp mostra o número`);
   if (inicio) prova(!/[Cc]omo funciona|[Dd]o pedido à entrega|[Pp]asso 1/.test(plano(html)), `${rel}: secção de passos na página inicial`);

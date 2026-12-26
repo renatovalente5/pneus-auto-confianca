@@ -2,6 +2,7 @@
 // trocar de proposta.
 import { esc, logo, icone, jsonLd, whatsappHref } from './util.mjs';
 import { livroReclamacoes, telefoneHtml } from '../../legal-comum/index.mjs';
+import { assinatura } from '../assinatura-r-digital.mjs';
 
 // As três propostas de desenho (22 nov 2026). Só muda a página inicial (a capa e a ordem das secções) e a roupa de
 // todas as páginas (cores, letra, cantos); o conteúdo é o mesmo.
@@ -162,6 +163,7 @@ function rodape(ctx) {
       <li>${livroReclamacoes()}</li>
     </ul>
   </div>
+  ${assinatura({ tom: VARIANTES[ctx.variante].tema === 'escuro' ? 'preto' : 'claro' })}
 </footer>`;
 }
 

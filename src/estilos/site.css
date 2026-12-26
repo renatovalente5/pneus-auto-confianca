@@ -563,7 +563,7 @@ html[data-variante="c"] .recolha { color: #fff; }
 .texto a { color: var(--tinta); }
 
 /* ---------- rodapé ---------- */
-.rodape { margin-top: var(--espaco); padding: clamp(36px, 4.5vw, 56px) 0 calc(28px + env(safe-area-inset-bottom)); background: var(--fundo-2); border-top: 1px solid var(--linha); }
+.rodape { margin-top: var(--espaco); padding-top: clamp(36px, 4.5vw, 56px); background: var(--fundo-2); border-top: 1px solid var(--linha); }
 .rodape__grelha { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px; }
 .rodape__marca { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .rodape__logo img { height: 84px; width: auto; }
@@ -584,6 +584,7 @@ html[data-variante="c"] .recolha { color: #fff; }
 .rodape__legal ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; list-style: none; padding: 0; }
 .rodape__legal a { color: var(--tinta-2); }
 .rodape__legal .lr-discreto { color: var(--tinta-2); }
+.assinatura-rd { margin-top: 28px; font-size: .92rem; color: var(--tinta-2); }
 @media (max-width: 999px) { .rodape__grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rodape__marca { grid-column: 1 / -1; } }
 @media (max-width: 560px) {
   .rodape__grelha { gap: 24px 16px; }
@@ -615,3 +616,14 @@ body:has(.propostas) .flutuante { bottom: calc(76px + env(safe-area-inset-bottom
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ——— assinatura-r-digital 1.0.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */

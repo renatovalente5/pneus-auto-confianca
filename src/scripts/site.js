@@ -21,7 +21,7 @@
     }
     if (barra && legal) {
       var r = legal.getBoundingClientRect();
-      barra.classList.toggle('propostas--escondida', r.top < alto && r.bottom > alto - 80);
+      barra.classList.toggle('propostas--escondida', r.top < alto);
     }
   }
   addEventListener('scroll', aoRolar, { passive: true });
